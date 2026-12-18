@@ -452,6 +452,7 @@ render();show(location.hash.slice(1));
 $('gear').addEventListener('click',()=>{$('setup').hidden=!$('setup').hidden;$('tok').value=cfg.token?'••••••••':'';$('rp').value=cfg.owner+'/'+cfg.repo});
 $('setup').addEventListener('submit',e=>{e.preventDefault();const [o,r]=$('rp').value.trim().split('/');const tk=$('tok').value.trim();cfg={...cfg,owner:o||cfg.owner,repo:r||cfg.repo,token:tk&&!tk.startsWith('•')?tk:cfg.token};LSset('cfg',cfg);$('setup').hidden=true;load().then(()=>{if(dirty.size)flush()})});
 load();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
 </script>
 </body>
